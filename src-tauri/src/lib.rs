@@ -188,7 +188,7 @@ async fn send_message_click(position: WindowClickPosition) -> Result<(), String>
             x: position.x,
             y: position.y,
         };
-        if ScreenToClient(hwnd, &mut client_point).as_bool() {
+        if !ScreenToClient(hwnd, &mut client_point).as_bool() {
             return Err("坐标转换失败".to_string());
         }
 
