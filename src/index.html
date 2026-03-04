@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>鼠标自动点击助手</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="app">
+            <!-- 主模式选择 -->
+            <div class="main-mode-card">
+                <div class="main-mode-options">
+                    <label class="main-mode-option" data-main-mode="mouse">
+                        <input
+                            type="radio"
+                            name="mainMode"
+                            value="mouse"
+                            checked
+                        />
+                        <span class="main-mode-label">模拟鼠标</span>
+                    </label>
+                    <label class="main-mode-option" data-main-mode="window">
+                        <input type="radio" name="mainMode" value="window" />
+                        <span class="main-mode-label">窗口消息</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 主内容区 -->
+            <main class="main">
+                <!-- 鼠标位置显示 -->
+                <div class="card coords-card">
+                    <div class="coords-header">
+                        <span>当前鼠标位置</span>
+                    </div>
+                    <div class="coords-display">
+                        <div class="coord-box">
+                            <span class="coord-label">X</span>
+                            <span id="cursorX" class="coord-value">0</span>
+                        </div>
+                        <div class="coord-box">
+                            <span class="coord-label">Y</span>
+                            <span id="cursorY" class="coord-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 点击类型选择 -->
+                <div class="card click-type-card">
+                    <div class="click-type-header">
+                        <span>点击类型</span>
+                    </div>
+                    <div class="click-type-options">
+                        <label
+                            class="click-type-option"
+                            data-click-type="sequence"
+                        >
+                            <input
+                                type="radio"
+                                name="clickType"
+                                value="sequence"
+                                checked
+                            />
+                            <span class="click-type-label">序列点击</span>
+                        </label>
+                        <label
+                            class="click-type-option"
+                            data-click-type="direct"
+                        >
+                            <input
+                                type="radio"
+                                name="clickType"
+                                value="direct"
+                            />
+                            <span class="click-type-label">直接点击</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 序列点击内容 -->
+                <div id="sequenceContent" class="click-content">
+                    <!-- 序列管理 -->
+                    <div class="card sequence-card">
+                        <div class="sequence-header">
+                            <span>点击序列</span>
+                            <div class="sequence-actions">
+                                <button
+                                    id="newSequenceBtn"
+                                    class="btn-text"
+                                    title="新建序列"
+                                >
+                                    新建
+                                </button>
+                                <button
+                                    id="deleteSequenceBtn"
+                                    class="btn-text"
+                                    title="删除序列"
+                                >
+                                    删除
+                                </button>
+                            </div>
+                        </div>
+                        <select id="sequenceSelect" class="sequence-select">
+                            <option value="">选择或新建序列...</option>
+                        </select>
+                    </div>
+
+                    <!-- 当前序列位置列表 - 改为上下布局 -->
+                    <div class="card positions-card sequence-positions">
+                        <div class="positions-header">
+                            <span>序列位置</span>
+                            <div class="position-count">
+                                <span id="positionCount">0</span> 个位置
+                            </div>
+                        </div>
+                        <div id="positionsList" class="positions-list">
+                            <div class="empty-state">
+                                暂无位置，按 Ctrl+Alt+A 添加
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 直接点击内容 -->
+                <div id="directContent" class="click-content">
+                    <!-- 模拟鼠标直接点击 -->
+                    <div class="card direct-card" id="mouseDirectCard">
+                        <div class="direct-header">
+                            <span>点击位置</span>
+                            <button
+                                id="capturePosBtn"
+                                class="btn-text"
+                                title="捕获当前位置"
+                            >
+                                Ctrl+Alt+A捕获
+                            </button>
+                        </div>
+                        <div class="direct-position">
+                            <span id="capturedX" class="captured-value">0</span>
+                            <span class="separator">,</span>
+                            <span id="capturedY" class="captured-value">0</span>
+                        </div>
+                    </div>
+
+                    <!-- 窗口消息直接点击 - 只显示窗口选择 -->
+                    <div
+                        class="card window-direct-card"
+                        id="windowDirectCard"
+                        style="display: none"
+                    >
+                        <div class="window-header">
+                            <span>选择窗口</span>
+                            <button
+                                id="refreshWindowBtn"
+                                class="btn-text"
+                                title="刷新窗口列表"
+                            >
+                                刷新
+                            </button>
+                        </div>
+                        <select id="windowSelect" class="window-select">
+                            <option value="">选择窗口...</option>
+                        </select>
+                        <div
+                            class="window-info-header"
+                            style="margin-top: 12px"
+                        >
+                            <span>点击坐标</span>
+                            <button
+                                id="captureWindowPosBtn"
+                                class="btn-text"
+                                title="捕获当前鼠标位置"
+                            >
+                                捕获位置
+                            </button>
+                        </div>
+                        <div class="window-position">
+                            <span id="windowX" class="window-coord-value"
+                                >0</span
+                            >
+                            <span class="separator">,</span>
+                            <span id="windowY" class="window-coord-value"
+                                >0</span
+                            >
+                        </div>
+                        <div class="window-hint">
+                            当前窗口:
+                            <span id="selectedWindowTitle">未选择</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 窗口选择 (序列模式下的窗口选择，用于序列点击) -->
+                <div
+                    id="windowSelectContent"
+                    class="click-content"
+                    style="display: none"
+                >
+                    <div class="card window-card">
+                        <div class="window-header">
+                            <span>选择窗口</span>
+                            <button
+                                id="refreshWindowBtnSeq"
+                                class="btn-text"
+                                title="刷新窗口列表"
+                            >
+                                刷新
+                            </button>
+                        </div>
+                        <select id="windowSelectSeq" class="window-select">
+                            <option value="">选择窗口...</option>
+                        </select>
+                        <div class="window-hint" style="margin-top: 8px;">
+                            当前窗口: <span id="selectedWindowTitleSeq">未选择</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 点击配置 -->
+                <div class="card config-card">
+                    <div class="config-header">
+                        <span>点击配置</span>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label>延迟 (ms)</label>
+                            <input
+                                type="number"
+                                id="clickDelay"
+                                value="100"
+                                min="0"
+                            />
+                        </div>
+                        <div class="config-item">
+                            <label>重复次数</label>
+                            <input
+                                type="number"
+                                id="repeatCount"
+                                value="1"
+                                min="1"
+                            />
+                        </div>
+                        <div class="config-item">
+                            <label>鼠标按键</label>
+                            <select id="mouseButton" class="config-select">
+                                <option value="left">左键</option>
+                                <option value="right">右键</option>
+                                <option value="middle">中键</option>
+                            </select>
+                        </div>
+                        <div class="config-item">
+                            <label>点击类型</label>
+                            <select id="clickType" class="config-select">
+                                <option value="single">单击</option>
+                                <option value="double">双击</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 定时配置 -->
+                <div class="card timer-card">
+                    <div class="timer-header">
+                        <div class="timer-title-row">
+                            <span class="timer-title">定时运行</span>
+                            <label class="timer-toggle">
+                                <input type="checkbox" id="enableTimer" />
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <span id="currentTime" class="timer-current"
+                            >--:--:--</span
+                        >
+                    </div>
+                    <div class="timer-inputs" id="timerInputs">
+                        <div class="time-input">
+                            <input
+                                type="number"
+                                id="scheduleHour"
+                                value="0"
+                                min="0"
+                                max="23"
+                            />
+                            <label>时</label>
+                        </div>
+                        <div class="time-input">
+                            <input
+                                type="number"
+                                id="scheduleMinute"
+                                value="0"
+                                min="0"
+                                max="59"
+                            />
+                            <label>分</label>
+                        </div>
+                        <div class="time-input">
+                            <input
+                                type="number"
+                                id="scheduleSecond"
+                                value="0"
+                                min="0"
+                                max="59"
+                            />
+                            <label>秒</label>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- 底部控制区 -->
+            <footer class="footer">
+                <div id="status" class="status"></div>
+                <div class="controls">
+                    <button id="startButton" class="btn-start">
+                        开始 Ctrl+Alt+R
+                    </button>
+                    <button id="stopButton" class="btn-stop" disabled>
+                        停止 Ctrl+Alt+S
+                    </button>
+                </div>
+            </footer>
+        </div>
+
+        <!-- 弹窗 -->
+        <div id="customModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span id="modalTitle">提示</span>
+                    <span class="modal-close" onclick="closeModal()"
+                        >&times;</span
+                    >
+                </div>
+                <div class="modal-body">
+                    <p id="modalMessage"></p>
+                    <input
+                        type="text"
+                        id="modalInput"
+                        class="modal-input"
+                        style="display: none"
+                    />
+                </div>
+                <div class="modal-footer">
+                    <button
+                        class="btn-modal btn-modal-secondary"
+                        onclick="handleModalCancel()"
+                    >
+                        取消
+                    </button>
+                    <button
+                        class="btn-modal btn-modal-primary"
+                        onclick="handleModalConfirm()"
+                    >
+                        确定
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
