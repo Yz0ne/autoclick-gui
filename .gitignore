@@ -25,3 +25,14 @@ dist-ssr
 AGENTS.md
 debug.log
 src-tauri/target/*
+target/*
+.agent/*
+.claude/*
+.codebuddy/*
+.qoder/*
+.qwen/*
+.trae/*
+.vscode/*
+AGENTS.md
+debug.log
+skills-lock.json
