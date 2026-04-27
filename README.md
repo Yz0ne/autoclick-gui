@@ -1,6 +1,8 @@
 # AutoClick GUI
 
 一个基于 Tauri 构建的跨平台鼠标自动点击工具，支持序列点击、直接点击和窗口消息发送等多种模式。
+<img width="704" height="1420" alt="image" src="https://github.com/user-attachments/assets/78ba5cac-8ff4-4225-a84b-3ec55960edfb" />
+
 
 ## ✨ 主要功能
 
